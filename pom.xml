@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- SIN <parent> de Spring Boot -->
+    <groupId>pe.edu.cibertec</groupId>
+    <artifactId>T2_PSW_Base</artifactId>
+    <version>1.0</version>
+    <name>T2_PSW_Base</name>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>        <!-- Java 17 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <selenium.version>4.43.0</selenium.version>
+        <cucumber.version>7.34.4</cucumber.version>                 <!-- Cucumber 7 -->
+        <junit.version>5.14.2</junit.version>                       <!-- JUnit 5, compatible con Cucumber 7 -->
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>                                            <!-- Alinea todas las piezas de Cucumber -->
+                <groupId>io.cucumber</groupId>
+                <artifactId>cucumber-bom</artifactId>
+                <version>${cucumber.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>                                            <!-- Alinea todas las piezas de JUnit -->
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>                                                <!-- Selenium WebDriver 4 + Selenium Manager -->
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>                                                <!-- Anotaciones @Given/@When/@Then -->
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>                                                <!-- Motor de Cucumber para JUnit 5 -->
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-junit-platform-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>                                                <!-- @Suite para el runner -->
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-suite</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>                                                <!-- Assertions y @Test -->
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>                                                <!-- Sin parent hay que declarar el compilador -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <plugin>                                                <!-- Surefire 3: necesario para ejecutar JUnit 5 con mvn test -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.6</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
