@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de productos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 60%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #2c3e50; color: #fff; }
+        a.boton { display: inline-block; margin-bottom: 15px; padding: 8px 14px; background: #27ae60; color: #fff; text-decoration: none; }
+    </style>
+</head>
+<body>
+<h1>Listado de productos</h1>
+<a id="btnNuevo" class="boton" href="/productos/nuevo">Nuevo producto</a>
+<table id="tablaProductos">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${productos}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.nombre}"></td>
+        <td th:text="${p.precio}"></td>
+        <td th:text="${p.stock}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
